@@ -1,0 +1,11 @@
+XenoX — Your personal AI assistant.
+Developed and maintained by WizzLabs.
+Copyright (c) 2026 WizzLabs.
+
+XenoX is free to download and use. External AI providers may charge separately.
+
+The XenoX project source is licensed under MIT. See LICENSE.
+Third-party components retain their own copyright notices and licenses.
+Distribution of the combined application with GPLv3-licensed PyQt6 requires
+GPLv3 compliance, including access to the corresponding source.
+See licenses/DISTRIBUTION.md, licenses/NOTICES.md and licenses/DEPENDENCIES.txt for details.

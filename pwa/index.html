@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#050b18">
+  <meta name="referrer" content="no-referrer">
+  <title>XenoX Link · WizzLabs</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main id="home">
+    <header>
+      <strong><img src="./icon-192.png" width="32" height="32" alt="">XenoX</strong>
+      <span id="state" role="status">Disconnected</span>
+    </header>
+    <div class="hero">
+      <button id="motion" aria-label="Pause orb animation" aria-pressed="false"><canvas width="520" height="420"></canvas></button>
+      <h1>XenoX Link</h1>
+      <small>Keep both devices on the same local network.</small>
+      <p id="message" role="status">Checking this browser…</p>
+    </div>
+    <section id="pairing" hidden>
+      <h2><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-7z"/></svg>Pair this device</h2>
+      <p>Scan the desktop QR with your phone camera or enter its code within two minutes.</p>
+      <button id="scan" class="secondary" hidden>Scan QR code</button>
+      <video id="preview" playsinline muted hidden></video>
+      <div id="digits" role="group" aria-label="Six-digit pairing code"></div>
+      <details id="legacy"><summary>Paste a longer invitation</summary><label for="code">Pairing code</label>
+      <input id="code" type="password" placeholder="Enter code" autocomplete="off" autocapitalize="none"
+             spellcheck="false" maxlength="256" aria-describedby="hint">
+      </details>
+      <small id="hint">Verify the address matches your desktop.</small>
+      <button id="pair">Connect <span>→</span></button>
+    </section>
+    <section id="questions" hidden>
+      <h2>Ask XenoX</h2>
+      <button id="cancel" hidden>Cancel pending request</button>
+      <p id="asked"></p>
+      <p id="answer" aria-live="polite"></p>
+      <button id="read" class="secondary" hidden>Read answer aloud</button>
+      <div class="composer">
+        <input id="question" maxlength="500" autocomplete="off" aria-label="Question" placeholder="Type your question">
+        <button id="ask" aria-label="Ask XenoX"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+      </div>
+      <small>Questions use isolated Gemini chat. Desktop actions require separate approval.</small>
+      <button id="task" class="secondary" hidden>Request desktop action</button>
+    </section>
+    <section id="identity" hidden>
+      <h2>Desktop access</h2>
+      <p id="grants"></p>
+      <p id="mic"></p>
+      <button id="mute" hidden><svg viewBox="0 0 24 24"><path d="M9 9V5a3 3 0 0 1 6 0v6m-6 0a3 3 0 0 0 4 3M5 10a7 7 0 0 0 11 6m3-6v2M12 17v4m-4 0h8M2 2l20 20"/></svg>Mute desktop microphone</button>
+      <label for="fingerprint">Key fingerprint</label>
+      <output id="fingerprint"></output>
+      <button id="status" class="secondary">Check status</button>
+      <small>Access ends after eight hours or when the desktop session ends. Unmute on the desktop.</small>
+    </section>
+    <section id="activity">
+      <h2>Recent activity</h2>
+      <ol id="events" aria-live="polite"></ol>
+      <small>Only events from this page appear here.</small>
+    </section>
+    <section id="settings">
+      <h2>Settings</h2>
+      <p>XenoX — Your personal AI assistant. Developed and maintained by WizzLabs.</p>
+      <label class="toggle">Reduce motion<input type="checkbox" id="still"></label>
+      <label class="toggle">Reduce transparency<input type="checkbox" id="solid"></label>
+      <details>
+        <summary>Install on this device</summary>
+        <p>Use Install app from the browser menu or Share → Add to Home Screen on iPhone. Open the installed app before pairing, since it may use separate storage.</p>
+      </details>
+      <div id="manage" hidden>
+        <h2>Session</h2>
+        <button id="revoke" class="secondary">Revoke this device</button>
+        <button id="forget" class="secondary">Forget local key</button>
+      </div>
+    </section>
+    <noscript>JavaScript is required to pair with XenoX.</noscript>
+  </main>
+  <nav aria-label="Controller">
+    <button data-page="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg>Home</button>
+    <button data-page="identity"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="3"/><path d="M12 17v4m-5 0h10"/></svg>Desktop</button>
+    <button data-page="activity"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Activity</button>
+    <button data-page="settings"><svg viewBox="0 0 24 24"><path d="M3 6h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="6" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>Settings</button>
+  </nav>
+</body>
+</html>

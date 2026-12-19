@@ -1,0 +1,19 @@
+[Unit]
+Description=XenoX Link relay
+After=network-online.target
+
+[Service]
+User=xenox-link
+WorkingDirectory=/opt/xenox-link
+EnvironmentFile=/etc/xenox-link.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/xenox-link/venv/bin/python -m uvicorn gateway.link_relay:create_app --factory --host 127.0.0.1 --port 8787 --workers 1 --no-access-log --no-server-header --proxy-headers --forwarded-allow-ips 127.0.0.1 --ws websockets --ws-max-size 65536 --ws-max-queue 8 --ws-per-message-deflate false
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

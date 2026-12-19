@@ -1,0 +1,103 @@
+# ── XenoX — what never belongs in the repository ──────────────────────────────
+# Everything listed here is created by the app on first run. A fresh clone with
+# none of it present boots straight to the setup screen, which is the intended
+# first experience — so nothing here needs to be committed, and some of it must
+# never be.
+
+# ── Secrets. Committing any of these publishes them. ──────────────────────────
+config/xenox.json
+config/secrets.json
+config/api_keys.json
+config/devices.json
+config/operations.sqlite*
+config/certs/
+gateway/*.db*
+config/whatsapp_web/
+
+**/token*.json
+**/client_secret*.json
+*credentials*.json
+.env
+.env.*
+
+# ── Personal data the assistant accumulates about you ─────────────────────────
+memory/long_term.json
+memory/*.db
+
+# ── Python build noise ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Editors and operating systems ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Runtime output ────────────────────────────────────────────────────────────
+*.log
+logs/
+downloads/
+screenshots/
+
+local.properties
+gateway/cloudflared.exe
+.gradle/
+*.keystore
+*.jks
+
+preferences.json
+.pytest_cache/
+config/*.tmp
+
+# Machine-specific state and generated distribution artifacts
+config/*.json*
+memory/*.json*
+*.sqlite*
+*.db*
+*.pem
+*.pfx
+*.key
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.zip
+*.bak
+*.tmp
+*.session
+*.token
+.idea/
+
+/release/
+/licenses/PLATFORM.txt
+
+# Public templates and local-only workspace state
+!config/xenox.example.json
+/AGENTS.md
+/STATUS.md
+/PROJECT_CONTEXT.md
+/ROADMAP.md
+.codex/
+.envrc
+.venv*/
+*.cer
+*.crt
+*.p12
+*.dmp
+*.trace
+*.cache
